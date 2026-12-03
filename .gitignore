@@ -1,0 +1,50 @@
+# =========================
+# Private Study Docs & Target CV (Chỉ dùng local, KHÔNG đẩy lên GitHub)
+# =========================
+*.pdf
+*.doc
+*.docx
+CV_SSOT.md
+learn/
+signature-problems/
+
+# =========================
+# Secrets & Environment
+# =========================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# =========================
+# Node.js (cho các bài lab Node.js trong coding/)
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+coverage/
+
+# =========================
+# Java / Maven / Gradle (cho các bài lab Java/Spring)
+# =========================
+target/
+build/
+.gradle/
+*.class
+*.jar
+*.war
+*.hprof
+*.jfr
+
+# =========================
+# IDE & OS
+# =========================
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
