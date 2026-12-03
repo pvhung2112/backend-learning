@@ -2,6 +2,7 @@
 
 > **Thuộc**: [Chặng 0 — `ROADMAP.md`](../ROADMAP.md)
 > **Mục tiêu**: Hiểu rõ luồng đi của dữ liệu qua mạng ở mức **Backend Engineer**, vì sao Message Queue dùng TCP Persistent Connection và vì sao Timeout sinh ra bài toán Duplicate/Idempotency.
+> **Nguồn kiến thức chính**: Tổng hợp từ *Computer Networking: A Top-Down Approach* (Kurose & Ross), *Designing Data-Intensive Applications* (Martin Kleppmann — Chương 8), chuẩn **IETF RFC 1122 / RFC 9293**, **AWS Builders' Library**, và tài liệu chính thức của **RabbitMQ & Apache Kafka**.
 
 ---
 
@@ -13,7 +14,7 @@ Người ta **chia thành các tầng độc lập** để **mỗi tầng chỉ 
 - Đổi từ Wifi sang 4G/Cáp quang (Tầng 1) → code Backend ở Tầng 4 **không phải sửa 1 dòng nào**.
 - Đổi từ HTTP sang AMQP/Kafka (Tầng 4) → TCP/IP ở Tầng 2–3 **vẫn chạy y nguyên**.
 
-### So sánh nhanh TCP/IP (4 tầng thực tế) vs OSI (7 tầng lý thuyết)
+### So sánh nhanh TCP/IP (4 tầng thực tế — IETF RFC 1122) vs OSI (7 tầng lý thuyết — ISO/IEC 7498)
 
 | Tầng TCP/IP | Tương ứng OSI | Vai trò chính | Giao thức tiêu biểu (*Network Protocol*) |
 | :--- | :--- | :--- | :--- |
@@ -41,7 +42,7 @@ Khi App A gửi chuỗi JSON `{"orderId": 99}` sang RabbitMQ/Kafka, dữ liệu 
   ▼  Tầng 1 (Wifi/Cáp):  ─────── 0101101010011010 ──────────────▶┘  Truyền bit vật lý
 ```
 
-### TCP 3-Way Handshake (Bắt tay 3 bước trước khi gửi dữ liệu)
+### TCP 3-Way Handshake (Bắt tay 3 bước — Chuẩn IETF RFC 9293)
 Trước khi gửi được byte dữ liệu đầu tiên qua TCP, 2 máy phải bắt tay xác nhận đường dây thông suốt:
 1. Client → Server: **`SYN`** (*"Alo, tôi muốn kết nối tới cổng 5672!"*)
 2. Server → Client: **`SYN-ACK`** (*"Nghe rõ, tôi sẵn sàng!"*)
@@ -66,7 +67,10 @@ Cả hai đều chạy trên nền **TCP**, nhưng khác nhau hoàn toàn ở c�
 
 ## 4. Bản Chất Của Timeout & Partial Failure (Cực Quan Trọng Cho Message Queue!)
 
-Trong hệ thống phân tán, **lỗi mạng là chuyện chắc chắn sẽ xảy ra**. Cần phân biệt rõ **2 loại Timeout**:
+> **Trích dẫn kinh điển**: Trong *Fallacies of Distributed Computing* (Peter Deutsch & James Gosling — Sun Microsystems), sai lầm số 1 của lập trình viên là tin rằng **"The network is reliable" (Mạng luôn ổn định)**.
+> Trong cuốn **"Kinh thánh" Distributed Systems** — *Designing Data-Intensive Applications (DDIA)*, Chương 8 (*The Trouble with Distributed Systems*), **Martin Kleppmann** chỉ ra rằng khi không nhận được phản hồi qua mạng bất đồng bộ, bên gửi **không bao giờ phân biệt chắc chắn** được giữa mất gói gửi đi, bên nhận xử lý chậm, hay mất gói phản hồi về.
+
+Cần phân biệt rõ **2 loại Timeout**:
 
 1. **Connect Timeout (Tầng TCP — lúc bắt tay 3 bước)**:
    - Không nối được tới `(IP, Port)` (server tắt, sai firewall, đứt mạng).
@@ -117,3 +121,20 @@ Test-NetConnection -ComputerName localhost -Port 5672
 1. Tại sao đổi từ Wifi sang cáp quang mà code gửi tin nhắn của bạn không cần sửa?
 2. `IP` và `Port` khác nhau thế nào? RabbitMQ (`5672`) và Kafka (`9092`) dùng giao thức nào ở tầng Transport?
 3. Tại sao khi gặp **Read Timeout**, việc tự động gửi lại (*Retry*) lại có thể khiến khách hàng bị trừ tiền 2 lần nếu không cẩn thận?
+
+---
+
+## 7. Tài Liệu & Nguồn Dẫn Chứng Uy Tín (Canonical References)
+
+### Sách & Bài viết kinh điển
+1. **Martin Kleppmann** — *Designing Data-Intensive Applications (DDIA)*, O'Reilly Media — **Chương 8: "The Trouble with Distributed Systems"** (*Unreliable Networks, Timeouts and Unbounded Delays*).
+2. **James F. Kurose & Keith W. Ross** — *Computer Networking: A Top-Down Approach* — **Chương 1** (*Protocol Layers & Encapsulation*) & **Chương 3** (*Transport Layer & TCP*).
+3. **AWS Builders' Library (Marc Brooker)** — *Timeouts, retries, and backoff with jitter*: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+4. **Peter Deutsch & James Gosling** — *Eight Fallacies of Distributed Computing* (Sun Microsystems).
+
+### Chuẩn giao thức & Tài liệu chính thức (Official Docs / RFC)
+5. **IETF RFC 1122** — *Requirements for Internet Hosts* (Định nghĩa chính thức mô hình 4 tầng TCP/IP): https://datatracker.ietf.org/doc/html/rfc1122
+6. **IETF RFC 9293** — *Transmission Control Protocol (TCP)* (Chuẩn TCP hiện đại thay thế RFC 793): https://datatracker.ietf.org/doc/html/rfc9293
+7. **MDN Web Docs** — *An overview of HTTP*: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview
+8. **RabbitMQ Official Docs** — *Connections & Heartbeats*: https://www.rabbitmq.com/docs/connections | https://www.rabbitmq.com/docs/heartbeats
+9. **Apache Kafka Official Docs** — *Kafka Protocol Guide*: https://kafka.apache.org/protocol.html
