@@ -8,11 +8,16 @@ Tầng 1 (Link): Frame
 + ý nghĩa của việc từng tầng : 
 -tầng application : tầng ứng dụng là nơi chứa các ứng dụng mạng và các cái giao thức mạng . có thể kể đến vài giao thức là http(cung cấp yêu cầu và truyền tải web) , smtp , ftp các giao thức này là các giao thức như bộ luật nói chuyện giữa các ứng dụng đó trao đổi tin nhắn với nhau
 -tầng transport : tầng cung cấp thiết bị dịch vụ giao tiếp đầu cuối cho các ứng dụng các giao thức gia vận chính : tcp và udp 
-tcp là dịch vụ giao vận có hướng kết nối có độ tin cậy, cung cấp khả năng có độ tin cậy đầu cuối và sắp xếp lại gói tin theo đúng thứ tự hay còn nói truyền dữ liệu dữ liệu gia vận trong đó 2 bên phải thiết lập 1 kết nối logic trước khi gửi dữ liệu và đóng kết nối sau khi truyền xong 
+txếpcp là dịch vụ giao vận có hướng kết nối có độ tin cậy, cung cấp khả năng có độ tin cậy đầu cuối và sắp  lại gói tin theo đúng thứ tự hay còn nói truyền dữ liệu dữ liệu gia vận trong đó 2 bên phải thiết lập 1 kết nối logic trước khi gửi dữ liệu và đóng kết nối sau khi truyền xong 
 udp thì ngược lại giao vận hướng k kết nối bên gửi chỉ việc đóng gói tin r bắn sang 
 end-to-end communication : giao tiếp giữa 2 máy đầu và cuối 
 hướng kết nối (connect-oriented) : trc khi gửi dữ liệu phải bắt tay 3 bước mở đường ống kết nối 2 bận 
+    bắt tay 3 bước : là syn -> syn-ack-> ack
 độ tin cậy đầu cuối : khi mà gửi gói tin ví dụ bị mất thì tcp tự phát hiện và gửi lại cho đến khi đủ
 -tầng internet : tầng này chiu trách nhieenmj gửi 1 gói tin mạng (datagram) từ host này sang host khác
 tất cả các giao thức của tầng giao vận đều phải dùng giao thức ở tầng mạng (ip) nà ip là 1 dịch vụ liên mạng k kết nối , 0 cung caaps bất kì sự đảm bảo nào về việc giao giữa thiết bị đầu cuối, do đó khi gặp lỗi thì các tầng phía trên phải chịu trách nhiệm cun cấp dịch vụ tin cậy nếu cần thiết
 Tầng 1 — Link Layer
+
+
+
+* 
